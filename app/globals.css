@@ -1,0 +1,84 @@
+@import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Cairo:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-amiri: 'Amiri', serif;
+  --font-cairo: 'Cairo', sans-serif;
+}
+
+body {
+  font-family: var(--font-cairo);
+  background-color: #FAF8F4;
+  color: #1f2937;
+  direction: rtl;
+}
+
+.font-quran {
+  font-family: var(--font-amiri);
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1ede4;
+}
+::-webkit-scrollbar-thumb {
+  background: #064E3B;
+  border-radius: 4px;
+}
+
+/* Print Styles for A4 Paper */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 18mm 15mm 20mm 15mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 12pt;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-cover-page {
+    display: flex !important;
+    page-break-after: always;
+    break-after: page;
+    min-height: 85vh;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    border: 3px double #064E3B;
+    padding: 30px;
+    margin-bottom: 20px;
+  }
+
+  .ayah-card-container {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    border: 1px solid #9ca3af !important;
+    margin-bottom: 20px !important;
+    padding: 16px !important;
+    background: #ffffff !important;
+  }
+
+  .section-box {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+}
